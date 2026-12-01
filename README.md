@@ -99,7 +99,7 @@ Test t dla prób zależnych i test Wilcoxona dają p ≈ 0.11, więc **brak isto
 statystycznie różnicy** między implementacjami. Drobne różnice w liczbach biorą się z innego
 generatora losowego (inne próbki bootstrap i inne wylosowane cechy), a nie z innego algorytmu.
 
-## Możliwe pytania prowadzącego
+## Pytania
 
 - *Czemu nie daje się dokładnie tych samych wyników co sklearn?* Inny RNG, więc inne bootstrapy
   i inne losowane cechy. Przy `bootstrap=False, max_features=None` las sprowadza się do jednego
