@@ -123,7 +123,7 @@ cech są zgodne (korelacja Spearmana ρ = 0.91), a w obu modelach dominują cech
 się ok. 4,5× szybciej, bo budowa drzewa jest u niego skompilowana (Cython). Na Irisie tej
 różnicy nie było, bo drzewa były zbyt małe.
 
-## Możliwe pytania prowadzącego
+## Pytania
 
 - *Czemu nie daje się dokładnie tych samych wyników co sklearn?* Inny RNG, więc inne bootstrapy
   i inne losowane cechy. Przy `bootstrap=False, max_features=None` las sprowadza się do jednego
