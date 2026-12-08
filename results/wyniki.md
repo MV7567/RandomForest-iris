@@ -55,7 +55,7 @@ Wniosek: brak istotnej statystycznie różnicy (α = 0.05).
 
 | Model | fit [ms] | predict [ms] |
 |---|---|---|
-| własny | 209.1 | 7.5 |
-| sklearn | 191.6 | 12.6 |
+| własny | 265.3 | 9.1 |
+| sklearn | 234.4 | 15.6 |
 
 Na Irisie (105 próbek) czasy są porównywalne: drzewa mają po kilkanaście węzłów, więc u sklearn dominuje stały narzut na każde drzewo (walidacja, tworzenie obiektów), a nie samo liczenie. Przy większych zbiorach sklearn wyraźnie wygrywa, bo budowę drzewa i predykcję ma w Cythonie, a my mamy pętlę po węzłach i przejście po drzewie w Pythonie.

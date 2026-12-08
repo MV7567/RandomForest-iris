@@ -1,4 +1,4 @@
-# Random Forest od zera — zbiór Iris
+# Random Forest od zera — Iris + Breast Cancer (30 cech)
 
 Projekt zaliczeniowy (2 osoby). Własna implementacja lasu losowego w **NumPy**
 (SciPy tylko do testów statystycznych w porównaniu), testy jednostkowe w **pytest**
@@ -8,18 +8,22 @@ i porównanie z `sklearn.ensemble.RandomForestClassifier`.
 
 ```
 rf-iris/
-├── data/iris.csv            # zbiór Iris (150 próbek, 4 cechy, 3 klasy)
+├── data/
+│   ├── iris.csv             # Iris: 150 próbek, 4 cechy, 3 klasy
+│   └── breast_cancer.csv    # Breast Cancer Wisconsin: 569 próbek, 30 cech, 2 klasy
 ├── rf_scratch/              # IMPLEMENTACJA — tylko numpy
 │   ├── tree.py              # drzewo decyzyjne CART (Gini / entropia)
 │   ├── forest.py            # las losowy: bagging + losowe cechy + OOB
 │   ├── metrics.py           # accuracy, macierz pomyłek, train_test_split, k-fold
-│   └── data.py              # wczytanie Iris z CSV
-├── tests/                   # testy jednostkowe (61 testów)
+│   └── data.py              # wczytywanie zbiorów z CSV (load_iris, load_breast_cancer, load_dataset)
+├── tests/                   # testy jednostkowe (64 testy)
 │   ├── test_tree.py
 │   ├── test_forest.py
 │   └── test_metrics.py
-├── compare.py               # porównanie z scikit-learn -> results/
-└── results/                 # wygenerowany raport wyniki.md + wykresy
+├── compare.py               # porównanie z scikit-learn -> results/<zbiór>/
+└── results/
+    ├── iris/                # raport wyniki.md + wykresy
+    └── breast_cancer/
 ```
 
 ## Uruchomienie
@@ -30,7 +34,8 @@ python -m venv .venv
 pip install -r requirements.txt
 
 python -m pytest -v             # testy
-python compare.py               # porównanie ze sklearn (~40 s)
+python compare.py                          # porównanie na Irisie (~40 s)
+python compare.py --dataset breast_cancer  # porównanie na 30 cechach (~2,5 min)
 ```
 
 Przykład użycia:
@@ -87,7 +92,7 @@ Sugerowany workflow w Git: osobne branche `feature/tree` i `feature/forest`. Int
 częściami to jedna metoda: `DecisionTreeClassifier._fit(X, y_enc, n_classes)`, więc osoba B
 może pisać las równolegle, zanim drzewo jest gotowe.
 
-## Wyniki (skrót, szczegóły w `results/wyniki.md`)
+## Wyniki: Iris (szczegóły w `results/iris/wyniki.md`)
 
 | | własny | sklearn |
 |---|---|---|
@@ -98,6 +103,25 @@ może pisać las równolegle, zanim drzewo jest gotowe.
 Test t dla prób zależnych i test Wilcoxona dają p ≈ 0.11, więc **brak istotnej
 statystycznie różnicy** między implementacjami. Drobne różnice w liczbach biorą się z innego
 generatora losowego (inne próbki bootstrap i inne wylosowane cechy), a nie z innego algorytmu.
+
+## Wyniki: Breast Cancer Wisconsin, 30 cech (szczegóły w `results/breast_cancer/wyniki.md`)
+
+Zbiór: 569 próbek (212 złośliwych, 357 łagodnych), 30 cech opisujących jądra komórkowe
+z obrazów biopsji (promień, tekstura, obwód, pole, wklęsłość itd.; każda w trzech wersjach:
+średnia `mean_`, błąd standardowy `_error` i najgorsza wartość `worst_`).
+
+| | własny | sklearn |
+|---|---|---|
+| Accuracy, podział 70/30 | 0.942 | 0.936 |
+| Accuracy, CV 5×10 (średnia ± std) | 0.961 ± 0.016 | 0.960 ± 0.015 |
+| OOB score | 0.965 | 0.970 |
+| Czas fit, 100 drzew | ~650 ms | ~145 ms |
+
+Test t (p = 0.23) i Wilcoxona (p = 0.31): **brak istotnej różnicy w jakości**. Rankingi ważności
+cech są zgodne (korelacja Spearmana ρ = 0.91), a w obu modelach dominują cechy „worst_”
+(obwód, promień, wklęsłe punkty). Na tym zbiorze widać za to różnicę w szybkości: sklearn uczy
+się ok. 4,5× szybciej, bo budowa drzewa jest u niego skompilowana (Cython). Na Irisie tej
+różnicy nie było, bo drzewa były zbyt małe.
 
 ## Możliwe pytania prowadzącego
 

@@ -61,3 +61,25 @@ def test_kfold_covers_every_sample_once():
         np.testing.assert_array_equal(counts, [10, 10, 10])
         seen.extend(test_idx)
     assert sorted(seen) == list(range(150))
+
+
+# ------------------------------------------------------------ wczytywanie danych
+from rf_scratch import load_breast_cancer, load_dataset
+
+
+def test_load_iris_shape():
+    X, y = load_iris()
+    assert X.shape == (150, 4) and y.shape == (150,)
+    assert set(y) == {"setosa", "versicolor", "virginica"}
+
+
+def test_load_breast_cancer_shape():
+    X, y = load_breast_cancer()
+    assert X.shape == (569, 30) and y.shape == (569,)
+    assert set(y) == {"malignant", "benign"}
+    assert np.all(np.isfinite(X))
+
+
+def test_load_dataset_unknown_name():
+    with pytest.raises(ValueError):
+        load_dataset("mnist")
